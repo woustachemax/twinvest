@@ -1,8 +1,7 @@
 export const site = {
   name: "Twinvest",
   title: "Twinvest",
-  description:
-    "A clip-on device that hears a brand in conversation, finds the listed company that runs it in India and places a paper trade. No real money moves.",
+  description: "A clip-on device that hears a brand and places a paper trade in the company that runs it.",
   event: "Sarvam Year-End Hackathon, online, Dec 25 to 30, 2026",
 };
 
