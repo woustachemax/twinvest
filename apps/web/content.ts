@@ -22,6 +22,50 @@ export const sarvam = {
   speechMode: "codemix",
 };
 
+export type Topic = {
+  id: string;
+  title: string;
+  line: string;
+  checklist: { item: string; done: boolean }[];
+  scene: string;
+};
+
+export const build = {
+  heading: "Under the hood",
+  line: "Twinvest is built in parts. The following cards show how I've pieced it together.",
+  done: "Done",
+  notDone: "Not done",
+  demo: "Demo data",
+  latest: "Latest run",
+};
+
+export const topics: Topic[] = [
+  {
+    id: "audio-ingest",
+    title: "Audio ingest",
+    line: "A script sends audio in chunks over HTTP and a small receiver saves them as WAV files. The board will use the same interface later.",
+    checklist: [
+      { item: "Sender script on the Mac.", done: false },
+      { item: "Receiver saves WAV files.", done: false },
+      { item: "Same interface from the ESP32-S3.", done: false },
+    ],
+    scene: "audio-ingest",
+  },
+  {
+    id: "brand-detection",
+    title: "Brand detection",
+    line: "Two detectors read a sentence and find the brand. One is a plain word list. The other is Sarvam Prism.",
+    checklist: [
+      { item: "Brand list with 25 brands.", done: false },
+      { item: "30 labelled test sentences.", done: false },
+      { item: "Word list detector.", done: false },
+      { item: "Sarvam Prism detector.", done: false },
+      { item: "Precision and recall for both.", done: false },
+    ],
+    scene: "brand-detection",
+  },
+];
+
 export const footer = {
   credit: "Built with love by",
   name: "woustachemax",

@@ -1,0 +1,14 @@
+{
+  "sentences": 30,
+  "brands": 25,
+  "example": {
+    "said": "bhai aaj Domino's mangwa lete hain",
+    "brand": "Domino's",
+    "company": "Jubilant FoodWorks",
+    "ticker": "JUBLFOOD.NS",
+    "wordlist": true,
+    "prism": 0.94
+  },
+  "wordlist": { "tp": 19, "fp": 3, "fn": 7 },
+  "prism": { "tp": 24, "fp": 1, "fn": 2, "threshold": 0.5 }
+}
