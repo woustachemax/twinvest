@@ -1,1 +1,1 @@
-Twinvest logo: a two-eyed clip-on device next to the word TWINVEST
+Twinvest: How fast can a tiny chip make a trading decision? An ESP32-S3 board with a cable going in and a slip saying UP. Replayed market data. No money, no real trades.

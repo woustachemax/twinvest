@@ -1,79 +1,44 @@
 # Twinvest
 
-Twinvest listens for brand names in everyday speech and paper trades the listed parent company, with no real money. A sentence like "ate Domino's" maps to JUBLFOOD.NS and becomes a paper trade at the next available price. It is built in public for the Sarvam Year-End Hackathon.
+How fast can a tiny chip make a trading decision?
 
-## Status
+Twinvest is a latency study on an ESP32-S3 (N16R8). A Mac replays recorded order book ticks over a wired link. Rust firmware on the board keeps a small order book, computes fixed-point features like imbalance and runs a tiny int8 model that says up, down or wait. A cycle counter measures the time from tick to decision and reports p50, p99 and p99.9.
 
-Day 2. The speech to text benchmark is the first piece in the repo. The rest of the pipeline lands day by day until Dec 29.
+Replayed market data only. No money and no real trades.
 
-## How it works
+The firmware is not written yet.
 
-```
-Audio source (phone clips now, ESP32-S3 collar button later)
-  -> Ingest gateway (Rust, Axum)
-  -> Redis Streams
-  -> Transcription worker (Python, Saaras V4 and faster-whisper)
-  -> Mention worker (brand detection, ticker mapping)
-  -> Postgres
-  -> Paper-trading engine (pandas, NumPy, yfinance, merge_asof)
-  -> FastAPI
-  -> Dashboard
-```
-
-## Sarvam products
-
-- Saaras V4 transcribes speech, including Hindi and English mixed in one sentence. It runs next to faster-whisper in the benchmark. Used today in `ml/bench/bench.py`.
-- Sarvam Prism is planned as a second brand detector that answers yes or no with a probability.
-- Bulbul is planned to read each paper trade out loud.
-
-## Setup
-
-You need Python 3.11 or newer and a Sarvam API key from Indus.
+## Flow
 
 ```
-python -m venv .venv
-source .venv/bin/activate
-pip install -r ml/requirements.txt
-export SARVAM_API_KEY=your_key_here
+Mac (replays recorded ticks)
+  |
+  | wired link
+  v
+ESP32-S3
+  order book -> features (imbalance, fixed point) -> int8 model
+  |
+  v
+decision: up / down / wait
+  + cycle count from tick to decision
 ```
 
-The key is read from the environment only. Do not write it into a file in the repo. `.env` files are ignored by git as a safety net.
+## Experiments
 
-Put short voice clips in `ml/data/clips/` with a `labels.csv` that has the columns `file`, `said` and `brands`. Separate several brands with `|`. Then run the benchmark.
+1. Core pinning: the decision loop pinned to one core vs left unpinned.
+2. SIMD: the model with plain loops vs with the chip's vector instructions.
+3. SRAM vs PSRAM: the model weights in internal SRAM vs external PSRAM.
 
-```
-python ml/bench/bench.py
-python ml/bench/bench.py --keyterms
-```
+Each one runs on the same replayed ticks and reports p50, p99 and p99.9.
 
-`--keyterms` passes the brand list to Saaras as hint words and needs `ml/data/brand_map.csv` with the columns `brand` and `aliases`. Results are written to `docs/bench/`. Audio files are ignored by git, so clips stay on your machine.
+## Website
 
-To run the website locally you need Node and pnpm:
+The site lives in `apps/web` (Next.js, static export).
 
 ```
 pnpm install
-pnpm dev
+pnpm dev      # http://localhost:3000
+pnpm build    # writes apps/web/out
 ```
 
-Then open http://localhost:3000.
-
-## Layout
-
-- `firmware/` Rust firmware for the ESP32-S3
-- `gateway/` Axum ingest service
-- `workers/` transcription and mention workers
-- `ml/` brand map, benchmark, detectors and paper trading
-- `api/` FastAPI service
-- `dashboard/` web dashboard
-- `docs/devlog/` build notes
-- `apps/web/` website (Next.js)
-- `packages/brain/` speech handling, brand map and trade logic
-- `reference/sketch.js` the p5.js animation the hero is ported from
-
-## Privacy
-
-Only the mentions are kept and the audio is deleted. Test clips are recorded in the author's own voice.
-
-## Licence
-
-MIT. See `LICENSE`.
+Daily progress goes in the `days` array in `apps/web/content.ts`.

@@ -1,4 +1,0 @@
-faster-whisper
-jiwer
-pandas
-sarvamai

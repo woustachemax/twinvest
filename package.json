@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
-    "start": "pnpm --filter web start",
-    "sync:bench": "mkdir -p apps/web/data && cp docs/bench/detectors.json apps/web/data/brand-detection.json"
+    "start": "pnpm --filter web start"
   }
 }

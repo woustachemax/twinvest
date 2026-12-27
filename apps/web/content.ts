@@ -1,25 +1,17 @@
 export const site = {
   name: "Twinvest",
   title: "Twinvest",
-  description: "A clip-on device that hears a brand and places a paper trade in the company that runs it.",
-  event: "Sarvam Year-End Hackathon, online, Dec 25 to 30, 2026",
+  description:
+    "A latency study on an ESP32-S3. A Mac replays recorded order book ticks over a wired link and the board decides up, down or wait. No money, no real trades.",
 };
 
 export const hero = {
-  kicker: "Built for the Sarvam Year-End Hackathon",
-  line: "Say a brand out loud. Twinvest finds the listed company that runs it and places a paper trade.",
-  highlight: "paper trade",
-  note: "Pretend money only. Your bank account is safe!",
+  kicker: "ESP32-S3 latency study",
+  line: "How fast can a tiny chip make a trading decision?",
+  highlight: "tiny chip",
+  note: "Replayed market data. No money, no real trades.",
   loopLabel:
-    "Animation: a collar-button device clips onto a shirt, hears someone say Domino's, finds Jubilant FoodWorks on the NSE and adds a paper trade to a ledger.",
-  vision: "Vision",
-  demo: "Demo data",
-  visionNote: "This loop shows the finished device. The trades and P&L in it are demo data. The hackathon build is a breadboard.",
-};
-
-export const sarvam = {
-  speechModel: "saaras:v4",
-  speechMode: "codemix",
+    "Animation: a Mac replays recorded order book ticks. Each tick travels down a cable into an ESP32-S3 board. The board updates a small order book, works out the imbalance and runs a tiny int8 model that picks up, down or wait. The decision comes out on a slip next to a ticking stopwatch that times it from tick to decision.",
 };
 
 export type Topic = {
@@ -32,39 +24,61 @@ export type Topic = {
 
 export const build = {
   heading: "Under the hood",
-  line: "Twinvest is built in parts. The following cards show how I've pieced it together.",
+  line: "Three experiments, all run on the same replayed ticks. Each one changes one thing and measures p50, p99 and p99.9 from tick to decision.",
   done: "Done",
   notDone: "Not done",
-  demo: "Demo data",
-  latest: "Latest run",
 };
 
 export const topics: Topic[] = [
   {
-    id: "audio-ingest",
-    title: "Audio ingest",
-    line: "A script sends audio in chunks over HTTP and a small receiver saves them as WAV files. The board will use the same interface later.",
+    id: "core-pinning",
+    title: "Core pinning",
+    line: "The chip has two cores. I pin the decision loop to one core so system tasks stay off it, then compare with the loop left unpinned.",
     checklist: [
-      { item: "Sender script on the Mac.", done: false },
-      { item: "Receiver saves WAV files.", done: false },
-      { item: "Same interface from the ESP32-S3.", done: false },
+      { item: "Decision loop runs unpinned.", done: false },
+      { item: "Decision loop pinned to one core.", done: false },
+      { item: "p50, p99 and p99.9 for both.", done: false },
     ],
-    scene: "audio-ingest",
+    scene: "core-pinning",
   },
   {
-    id: "brand-detection",
-    title: "Brand detection",
-    line: "Two detectors read a sentence and find the brand. One is a plain word list. The other is Sarvam Prism.",
+    id: "simd",
+    title: "SIMD",
+    line: "The chip has vector instructions that work on 16 int8 values at once. I run the model with plain loops, then with vector instructions.",
     checklist: [
-      { item: "Brand list with 25 brands.", done: false },
-      { item: "30 labelled test sentences.", done: false },
-      { item: "Word list detector.", done: false },
-      { item: "Sarvam Prism detector.", done: false },
-      { item: "Precision and recall for both.", done: false },
+      { item: "Model runs with plain loops.", done: false },
+      { item: "Model runs with vector instructions.", done: false },
+      { item: "Both give the same output.", done: false },
+      { item: "p50, p99 and p99.9 for both.", done: false },
     ],
-    scene: "brand-detection",
+    scene: "simd",
+  },
+  {
+    id: "sram-psram",
+    title: "SRAM vs PSRAM",
+    line: "The chip has 512 KB of SRAM inside it and 8 MB of PSRAM outside it. I keep the model weights in each one and measure both.",
+    checklist: [
+      { item: "Weights in SRAM.", done: false },
+      { item: "Weights in PSRAM.", done: false },
+      { item: "p50, p99 and p99.9 for both.", done: false },
+    ],
+    scene: "sram-psram",
   },
 ];
+
+export type Day = {
+  date: string;
+  title: string;
+  text: string;
+  done: string[];
+};
+
+export const log = {
+  heading: "Build log",
+  line: "What's new, newest first.",
+};
+
+export const days: Day[] = [];
 
 export const footer = {
   credit: "Built with love by",

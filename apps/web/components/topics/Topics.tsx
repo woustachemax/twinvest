@@ -39,7 +39,7 @@ export default function Topics() {
         {build.heading}
       </h2>
       <p className="mt-3 max-w-xl text-lg text-pretty">{build.line}</p>
-      <div className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2">
+      <div className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {topics.map((t) => (
           <Card key={t.id} topic={t} />
         ))}

@@ -4,8 +4,6 @@ export const INK = "#161616";
 export const YEL = "#ffe500";
 export const RED = "#e2432f";
 export const CREAM = "#fbf8ef";
-export const SHIRT = "#647f8c";
-export const SHIRT2 = "#85a0ab";
 export const GREY = "#b9b4a8";
 
 export type Pt = [number, number];
@@ -297,116 +295,6 @@ export function createKit(g: CanvasRenderingContext2D, fonts: Fonts, tile: HTMLC
     });
   }
 
-  function shirt(cx: number, cy: number, s: number, alpha: number) {
-    g.save();
-    g.globalAlpha = alpha;
-    at(cx, cy, 0, s, () => {
-      const outline = () => {
-        g.beginPath();
-        g.moveTo(-100, -150);
-        g.bezierCurveTo(-150, -128, -250, -112, -306, -78);
-        g.quadraticCurveTo(-340, -56, -346, -18);
-        g.lineTo(-362, 196);
-        g.lineTo(362, 196);
-        g.lineTo(346, -18);
-        g.quadraticCurveTo(340, -56, 306, -78);
-        g.bezierCurveTo(250, -112, 150, -128, 100, -150);
-        g.quadraticCurveTo(0, -178, -100, -150);
-        g.closePath();
-      };
-      sticker(outline, SHIRT, 11);
-      path([[-100, -150], [0, -52], [100, -150], [0, -168]]);
-      g.fillStyle = "#3f545e";
-      g.fill();
-      g.setLineDash([12, 10]);
-      g.lineWidth = 3;
-      g.strokeStyle = "rgba(251,248,239,.55)";
-      const seams: Pt[][] = [
-        [[-270, 196], [-258, 24]],
-        [[270, 196], [258, 24]],
-        [[-22, -20], [-22, 196]],
-        [[22, -20], [22, 196]],
-      ];
-      seams.forEach((l) => {
-        path(l, false);
-        g.stroke();
-      });
-      g.setLineDash([]);
-      [-1, 1].forEach((m) => {
-        paper([[m * 100, -152], [0, -52], [m * 52, 50], [m * 66, 52], [m * 176, -40], [m * 170, -54]], SHIRT2, 0.5);
-        g.setLineDash([9, 8]);
-        path([[m * 98, -134], [m * 18, -50], [m * 59, 32], [m * 154, -46]], false);
-        g.stroke();
-        g.setLineDash([]);
-      });
-      [-10, 70, 150].forEach((y) => {
-        g.beginPath();
-        g.arc(0, y, 12, 0, TAU);
-        g.fillStyle = CREAM;
-        g.fill();
-        g.fillStyle = INK;
-        g.fillRect(-6, y - 2, 4, 4);
-        g.fillRect(2, y - 2, 4, 4);
-      });
-    });
-    g.restore();
-  }
-
-  function casing(fill: string) {
-    sticker(() => {
-      g.beginPath();
-      g.roundRect(-92, -124, 184, 248, 30);
-    }, fill, 10);
-  }
-
-  function device(t: number, look: Pt) {
-    casing("#1d1d20");
-    g.beginPath();
-    g.roundRect(-76, -108, 152, 110, 18);
-    g.fillStyle = "#f4f1e6";
-    g.fill();
-    const blink = [2.9, 6.3, 9.9, 13.2].some((b) => t >= b && t < b + 0.14) ? 0.12 : 1;
-    const wide = 1 + 0.16 * out(prog(t, 4, 4.25)) * (1 - prog(t, 4.9, 5.15));
-    [-36, 36].forEach((x) => {
-      g.save();
-      g.translate(x + look[0], -53 + look[1]);
-      g.scale(wide, wide * blink);
-      g.beginPath();
-      g.roundRect(-13, -26, 26, 52, 13);
-      g.fillStyle = INK;
-      g.fill();
-      g.restore();
-    });
-    const on = t % 1.5 < 0.85;
-    g.beginPath();
-    g.arc(0, 66, 11, 0, TAU);
-    g.fillStyle = on ? RED : "#5a2b25";
-    g.fill();
-    g.fillStyle = "#5b5b60";
-    [-18, 0, 18].forEach((x) => {
-      g.beginPath();
-      g.arc(x, 96, 4, 0, TAU);
-      g.fill();
-    });
-  }
-
-  function deviceBack() {
-    casing("#1d1d20");
-    g.beginPath();
-    g.roundRect(-34, -48, 100, 142, 14);
-    g.fillStyle = "#000";
-    g.fill();
-    paper([[-46, -60], [50, -60], [50, 80], [-46, 80]], GREY, 0.5);
-    g.strokeStyle = INK;
-    g.lineWidth = 5;
-    g.strokeRect(-46, -60, 96, 140);
-    g.fillStyle = INK;
-    g.fillRect(-62, -56, 22, 30);
-    g.fillStyle = "#77736a";
-    g.fillRect(-24, -34, 52, 8);
-    g.fillRect(-24, 46, 52, 8);
-  }
-
   function arcs(x: number, y: number, t: number, times: number[], r0: number) {
     times.forEach((start) => {
       const p = prog(t, start, start + 0.8);
@@ -488,10 +376,6 @@ export function createKit(g: CanvasRenderingContext2D, fonts: Fonts, tile: HTMLC
     highlight,
     marker,
     tag,
-    shirt,
-    casing,
-    device,
-    deviceBack,
     arcs,
     ground,
     scale: () => scale,
